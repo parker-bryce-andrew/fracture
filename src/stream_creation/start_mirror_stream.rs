@@ -21,7 +21,6 @@ use mmap::MapOption;
 use pipewire::{
     self as pw,
     spa::{buffer::DataType, pod::PropertyFlags},
-    stream::StreamRef,
 };
 use pw::{properties::properties, spa};
 use smithay::reexports::ash::vk::Format;
@@ -41,7 +40,7 @@ pub struct StoredBufferData<'a> {
 }
 
 pub struct MapStorage<'a, 'b: 'a> {
-    pub stream_ref: &'a StreamRef,
+    pub stream_ref: &'a pipewire::stream::Stream,
     pub active_buffers: Vec<StoredBufferData<'b>>,
 }
 
@@ -439,7 +438,9 @@ pub fn start_mirroring(
 
     pw::init();
 
-    let mainloop = pw::main_loop::MainLoop::new(None).unwrap();
+    // let temp = pw::main_loop::MainLoopRc::new(None).unwrap();
+    let mainloop = pw::main_loop::MainLoopRc::new(None).unwrap();
+    // let mainloop = pw::main_loop::MainLoop::new(None).unwrap();
 
     let mainloop_copy = mainloop.clone();
 
@@ -452,10 +453,10 @@ pub fn start_mirroring(
         },
     );
 
-    let context = pw::context::Context::new(&mainloop).unwrap();
+    let context = pw::context::ContextBox::new(&mainloop.loop_(), None).unwrap();
     let core = context.connect(None).unwrap();
 
-    let stream = pw::stream::Stream::new(
+    let stream = pw::stream::StreamBox::new(
         &core,
         "video-test",
         properties! {
@@ -466,7 +467,9 @@ pub fn start_mirroring(
     )
     .unwrap();
 
-    let for_store: &StreamRef = stream.deref();
+    //    let temp =  stream.deref();
+
+    let for_store: &pipewire::stream::Stream = stream.deref();
 
     let map = Vec::new();
 
