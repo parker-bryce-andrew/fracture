@@ -932,7 +932,7 @@ dependencies = [
 
 [[package]]
 name = "fracture"
-version = "0.0.8"
+version = "0.0.9"
 dependencies = [
  "ashpd",
  "bytemuck",

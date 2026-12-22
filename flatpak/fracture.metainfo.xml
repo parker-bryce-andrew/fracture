@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>systems.fracture.launcher</id>
   <name>Fracture</name>
-  <summary>Fracture windows then resize, modify, and use shaders with the fractured selection.</summary>
+  <summary>Picture in picture for any application. Fracture windows then resize, modify, and use shaders with the fragments.</summary>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
   <url type="homepage">https://fracture.systems</url>
@@ -17,7 +17,7 @@
   </branding> -->
   <description>
     <p>
-      Fracture windows then resize, modify, and use shaders with the fractured selection.
+      Picture in picture for any application. Fracture windows then resize, modify, and use shaders with the fragments.
     </p>
     <p>
       This application creates fractured views of other applications and desktops. A fractured view
@@ -38,6 +38,11 @@
     </p>
   </description>
   <releases>
+    <release type="stable" version="0.0.9" date="2026-12-22T00:00:00Z">
+      <description>
+        <p>Mostly minor changes related to Gnome only. Resolves issues from Gnome 51. Moves runtime to Gnome 51. Fixes min/mag filters not loading on profile loading. Moves to latest pipewire lib with Rust. LLVM version moved to 23.</p>
+      </description>
+    </release>
     <release type="stable" version="0.0.8" date="2026-06-06T00:00:00Z">
       <description>
         <p>define render modes, profiles can add keyboard shortcuts, profiles can be removed from
