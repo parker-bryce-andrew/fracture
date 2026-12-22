@@ -125,7 +125,16 @@ fn main() {
 
                     let focussed = windows.into_iter().find(|v| v.cache.focus.unwrap_or(false));
 
-                    focussed
+                    match &focussed {
+                        Some(window) => match window.cache.wm_class.clone() {
+                            Some(class) => match class.as_str() {
+                                "com.rastersoft.ding" => None,
+                                _ => Some(window.clone()),
+                            },
+                            None => None,
+                        },
+                        None => None,
+                    }
                 }
                 Ok(_) => None,
             }
