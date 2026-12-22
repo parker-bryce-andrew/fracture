@@ -2,8 +2,7 @@
 <component type="desktop-application">
   <id>systems.fracture.launcher</id>
   <name>Fracture</name>
-  <summary>Picture in picture for any application. Fracture windows then resize, modify, and use
-    shaders with the fragments.</summary>
+  <summary>Picture in picture for any application. Fracture windows then resize, modify, and use shaders with the fragments.</summary>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
   <url type="homepage">https://fracture.systems</url>
